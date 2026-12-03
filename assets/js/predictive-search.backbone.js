@@ -35,10 +35,13 @@
 	 * cache key); the request then sends the nonce as X-WP-Nonce so WordPress runs
 	 * it as that user. Guests have no wpps_auth and send the same request as before.
 	 *
-	 * If the nonce has expired (403), get a fresh one once and retry. If the visitor
-	 * has logged out meanwhile, retry without a nonce and treat them as a guest.
+	 * If the nonce is refused (403: expired, or the visitor has logged out or
+	 * switched user in another tab), get a fresh one once and retry. If there is
+	 * no fresh nonce (logged out) or it is refused too, retry once without a nonce
+	 * and treat the visitor as a guest from then on.
 	 * The server's X-WPPS-Cache-Key header keeps cacheKey in step with the user
-	 * the result was actually built for (e.g. after logging out in another tab).
+	 * the result was actually built for (e.g. after another user logs in in
+	 * another tab).
 	 */
 	var wpps_rest = window.wpps_rest = ( function( $ ) {
 		var auth = ( typeof window.wpps_auth === 'object' && window.wpps_auth ) ? window.wpps_auth : {};
@@ -61,7 +64,7 @@
 				}
 				$.ajax( { url: api.nonceUrl, type: 'GET', cache: false, dataType: 'text' } )
 					.done( function( response ) {
-						response = $.trim( response );
+						response = String( response ).trim();
 						// Core returns the nonce, or "0" when not logged in.
 						if ( /^[0-9a-f]{10}$/i.test( response ) ) {
 							api.nonce = response;
@@ -81,10 +84,14 @@
 			ajax: function( settings ) {
 				var dfd = $.Deferred();
 
-				var send = function( isRetry ) {
+				// attempt 0: the page's nonce. On a 403, refresh the nonce and make
+				// attempt 1. If that is refused with a 403 too, make attempt 2 as a
+				// guest (no nonce), like 1.5.1 did. Guests: one attempt, as before.
+				var send = function( attempt ) {
 					var options = $.extend( {}, settings );
-					if ( api.nonce ) {
-						options.headers = $.extend( {}, settings.headers, { 'X-WP-Nonce': api.nonce } );
+					var sentNonce = api.nonce;
+					if ( sentNonce ) {
+						options.headers = $.extend( {}, settings.headers, { 'X-WP-Nonce': sentNonce } );
 					}
 					$.ajax( options )
 						.done( function( data, textStatus, jqXHR ) {
@@ -98,17 +105,24 @@
 							dfd.resolve( data, textStatus, jqXHR );
 						} )
 						.fail( function( jqXHR, textStatus, errorThrown ) {
-							if ( ! isRetry && api.nonce && 403 === jqXHR.status ) {
-								api.refreshNonce().always( function() {
-									send( true );
-								} );
+							if ( sentNonce && 403 === jqXHR.status ) {
+								if ( 0 === attempt ) {
+									api.refreshNonce().always( function() {
+										send( 1 );
+									} );
+								} else {
+									// The fresh nonce was refused too: search as a guest
+									// from now on rather than leave the search hanging.
+									api.becomeGuest();
+									send( 2 );
+								}
 								return;
 							}
 							dfd.reject( jqXHR, textStatus, errorThrown );
 						} );
 				};
 
-				send( false );
+				send( 0 );
 				return dfd.promise();
 			}
 		};

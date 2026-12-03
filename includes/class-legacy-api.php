@@ -91,8 +91,10 @@ class Legacy_API {
 	/**
 	 * For requests sent with a nonce (the page was built for a logged-in user),
 	 * tell the browser which user this result was built for, so it caches the
-	 * result under the right key: "guest" if the visitor has logged out since the
-	 * page loaded. Guests send no nonce and get no extra header.
+	 * result under the right key, e.g. after another user has logged in on the
+	 * same browser. ("guest" if such a request still runs as a guest; a visitor
+	 * who has logged out gets a 403 from core's nonce check instead.) Guests send
+	 * no nonce and get no extra header.
 	 */
 	protected function send_user_cache_key_header() {
 		if ( empty( $_SERVER['HTTP_X_WP_NONCE'] ) || headers_sent() ) {
@@ -103,12 +105,33 @@ class Legacy_API {
 		header( 'X-WPPS-Cache-Key: ' . ( '' !== $cache_key ? $cache_key : 'guest' ) );
 	}
 
+	/**
+	 * Send WordPress's no-cache headers on a response built for a logged-in user
+	 * (it can hold role prices and Add to cart), so no shared cache serves it to
+	 * anyone else.
+	 *
+	 * Core sends these for logged-in REST responses only after dispatch()
+	 * returns, and these handlers end with die() inside dispatch(), so they send
+	 * them themselves. Guest responses keep exactly the headers they had before.
+	 */
+	protected function send_logged_in_nocache_headers() {
+		if ( ! is_user_logged_in() ) {
+			return;
+		}
+
+		/** This filter is documented in wp-includes/rest-api/class-wp-rest-server.php */
+		if ( apply_filters( 'rest_send_nocache_headers', true ) ) {
+			nocache_headers();
+		}
+	}
+
 	public function get_result_popup() {
 		if ( ! WP_DEBUG || ( WP_DEBUG && ! WP_DEBUG_DISPLAY ) ) {
             ini_set( 'display_errors', false ); // Turn off display_errors to prevent malformed JSON.
         }
 
 		$this->send_user_cache_key_header();
+		$this->send_logged_in_nocache_headers();
 
 		global $wpps_search_page_id;
 		global $wp_predictive_search;
@@ -304,6 +327,7 @@ class Legacy_API {
         }
 
 		$this->send_user_cache_key_header();
+		$this->send_logged_in_nocache_headers();
 
 		global $wp_predictive_search;
 		$posttypes_support = $wp_predictive_search->posttypes_support();
