@@ -210,7 +210,9 @@ $(function(){
 					this.ps_more_result_popup.fadeIn('fast');	
 				}
 				
-				$.get( wpps_legacy_results_api_url, { search_in: this.search_in, ps_lang: this.ps_lang, psp: this.next_page_number, perpage: this.perPage }, function( item_list ) {
+				// wpps_rest sends the logged-in visitor's nonce so results match what they get on the shop page.
+				var wpps_rest = window.wpps_rest || { ajax: $.ajax };
+				wpps_rest.ajax( { type: 'GET', url: wpps_legacy_results_api_url, data: { search_in: this.search_in, ps_lang: this.ps_lang, psp: this.next_page_number, perpage: this.perPage } } ).done( function( item_list ) {
 					
 					// Add to Cached
 					this.addCache(this.search_in, this.ps_lang, this.next_page_number, item_list );
