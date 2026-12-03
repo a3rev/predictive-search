@@ -43,11 +43,73 @@ class Legacy_API {
 		return apply_filters( 'wpps_legacy_api_url', $legacy_api_url );
 	}
 
+	/**
+	 * Values the front-end search scripts need so that search requests made by a
+	 * logged-in visitor run as that visitor (prices, cart/quote buttons and any
+	 * role-based output then match the shop pages). Without a wp_rest nonce,
+	 * WordPress runs a REST request as user 0 even when the login cookie is sent.
+	 *
+	 * Returns an empty array for guests, so guests get the same page and send the
+	 * same requests as before.
+	 *
+	 * - rest_nonce: sent as the X-WP-Nonce header on search requests.
+	 * - nonce_url:  core admin-ajax "rest-nonce" action, used to get a fresh nonce
+	 *               when the one in the page has expired (e.g. a cached page).
+	 * - cache_key:  per-user/role key that keeps the browser result cache apart for
+	 *               guests and for each user on a shared browser.
+	 *
+	 * @return array
+	 */
+	public function get_logged_in_request_vars() {
+		if ( ! is_user_logged_in() ) {
+			return array();
+		}
+
+		return array(
+			'rest_nonce' => wp_create_nonce( 'wp_rest' ),
+			'nonce_url'  => admin_url( 'admin-ajax.php?action=rest-nonce', 'relative' ),
+			'cache_key'  => $this->get_user_cache_key(),
+		);
+	}
+
+	/**
+	 * Browser result cache key for the current user: changes with the user and
+	 * their roles. Empty for guests.
+	 *
+	 * @return string
+	 */
+	public function get_user_cache_key() {
+		if ( ! is_user_logged_in() ) {
+			return '';
+		}
+
+		$user = wp_get_current_user();
+
+		return substr( wp_hash( 'wpps_search_cache|' . $user->ID . '|' . implode( ',', (array) $user->roles ) ), 0, 12 );
+	}
+
+	/**
+	 * For requests sent with a nonce (the page was built for a logged-in user),
+	 * tell the browser which user this result was built for, so it caches the
+	 * result under the right key: "guest" if the visitor has logged out since the
+	 * page loaded. Guests send no nonce and get no extra header.
+	 */
+	protected function send_user_cache_key_header() {
+		if ( empty( $_SERVER['HTTP_X_WP_NONCE'] ) || headers_sent() ) {
+			return;
+		}
+
+		$cache_key = $this->get_user_cache_key();
+		header( 'X-WPPS-Cache-Key: ' . ( '' !== $cache_key ? $cache_key : 'guest' ) );
+	}
+
 	public function get_result_popup() {
 		if ( ! WP_DEBUG || ( WP_DEBUG && ! WP_DEBUG_DISPLAY ) ) {
             ini_set( 'display_errors', false ); // Turn off display_errors to prevent malformed JSON.
         }
-        
+
+		$this->send_user_cache_key_header();
+
 		global $wpps_search_page_id;
 		global $wp_predictive_search;
 		$posttypes_support = $wp_predictive_search->posttypes_support();
@@ -240,6 +302,8 @@ class Legacy_API {
 		if ( ! WP_DEBUG || ( WP_DEBUG && ! WP_DEBUG_DISPLAY ) ) {
             ini_set( 'display_errors', false ); // Turn off display_errors to prevent malformed JSON.
         }
+
+		$this->send_user_cache_key_header();
 
 		global $wp_predictive_search;
 		$posttypes_support = $wp_predictive_search->posttypes_support();

@@ -114,6 +114,13 @@ class Hook_Backbone
 		wp_enqueue_script( 'wp-predictive-search-popup-backbone' );
 
 		global $wpps_legacy_api;
+
+		// Logged-in visitors only: lets the dropdown and results page search as that user.
+		$logged_in_request_vars = $wpps_legacy_api->get_logged_in_request_vars();
+		if ( ! empty( $logged_in_request_vars ) ) {
+			wp_localize_script( 'wp-predictive-search-backbone', 'wpps_auth', $logged_in_request_vars );
+		}
+
 		$legacy_api_url = $wpps_legacy_api->get_legacy_api_url() . '/get_result_popup/';
 		$min_characters = get_option( 'wpps_search_min_characters', 1 );
 		$delay_time     = get_option( 'wpps_search_delay_time', 600 );

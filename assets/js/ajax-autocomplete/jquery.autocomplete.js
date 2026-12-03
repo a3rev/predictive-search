@@ -98,6 +98,20 @@ $.PS_Autocompleter = function(input, options, wp_psearch_popup ) {
 	//localStorage cached based Backbone
 	var localStorage = new Backbone.LocalStorage( "wpps-popup-backbone" );
 
+	// Search REST helper (predictive-search.backbone.js); plain $.ajax if it is missing.
+	var wpps_rest = window.wpps_rest || { cacheKey: '', ajax: $.ajax };
+
+	// Results depend on who is logged in (prices, cart or quote button). When the
+	// visitor changes (login, logout, another user), drop results cached for the
+	// previous one. Guests have an empty key.
+	try {
+		var lastCacheKey = window.localStorage.getItem( 'wpps-popup-cache-key' ) || '';
+		if ( lastCacheKey !== wpps_rest.cacheKey ) {
+			localStorage._clear();
+			window.localStorage.setItem( 'wpps-popup-cache-key', wpps_rest.cacheKey );
+		}
+	} catch ( e ) {}
+
 	var KEY = {
 		UP: 38,
 		DOWN: 40,
@@ -437,11 +451,16 @@ $.PS_Autocompleter = function(input, options, wp_psearch_popup ) {
 			ps_cat_in = 0;
 		}
 
-		if (!window.btoa){
-			store_id = unescape(encodeURIComponent(term + ps_cat_in + JSON.stringify(options.extraParams)));
-		} else {
-			store_id = btoa(unescape(encodeURIComponent(term + ps_cat_in + JSON.stringify(options.extraParams))));
-		}
+		// The visitor's cache key is part of the id (empty for guests), so a result
+		// built for one visitor is never served to another.
+		var getStoreId = function() {
+			var raw = term + ps_cat_in + JSON.stringify(options.extraParams) + wpps_rest.cacheKey;
+			if (!window.btoa){
+				return unescape(encodeURIComponent(raw));
+			}
+			return btoa(unescape(encodeURIComponent(raw)));
+		};
+		store_id = getStoreId();
 		now = new Date();
 		var data = localStorage.find( { id: store_id } );
 
@@ -471,7 +490,7 @@ $.PS_Autocompleter = function(input, options, wp_psearch_popup ) {
 			$.each(options.extraParams, function(key, param) {
 				extraParams[key] = typeof param == "function" ? param() : param;
 			});
-			$.ajax({
+			wpps_rest.ajax({
 				type: 'POST',
 				// try to leverage ajaxQueue plugin to abort previous requests
 				mode: "abort",
@@ -482,18 +501,18 @@ $.PS_Autocompleter = function(input, options, wp_psearch_popup ) {
 				data: $.extend({
 					q: lastWord(term),
 					limit: options.max
-				}, extraParams),
-				success: function(data) {
-					if ( options.isDebug === false ) {
-						tomorrow = new Date(now.getTime() + (options.cacheTimeout * 60 * 60 * 1000));
-						tomorrow_str = tomorrow.getTime().toString();
-						localStorage.create( { id: store_id, value: data, timestamp: tomorrow_str } );
-					}
-					if ( data.length > 1 ) {
-						$('.' + options.inputClass).data('last-search-term', lastWord(term) );
-					}
-					success(term, data);
+				}, extraParams)
+			}).done(function(data) {
+				if ( options.isDebug === false ) {
+					tomorrow = new Date(now.getTime() + (options.cacheTimeout * 60 * 60 * 1000));
+					tomorrow_str = tomorrow.getTime().toString();
+					// Re-read the id: the request may have fallen back to guest (logged out).
+					localStorage.create( { id: getStoreId(), value: data, timestamp: tomorrow_str } );
 				}
+				if ( data.length > 1 ) {
+					$('.' + options.inputClass).data('last-search-term', lastWord(term) );
+				}
+				success(term, data);
 			});
 		} else {
 			// if we have a failure, we need to empty the list -- this prevents the the [TAB] key from selecting the last successful match
