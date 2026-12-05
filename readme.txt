@@ -160,7 +160,7 @@ Predictive Search WordPress
 * Tweak - Change depreciated media_buttons_context hook to media_buttons.
 
 = Earlier versions =
-For the changelog of earlier versions (1.3.1 and older), [see changelog.txt](https://plugins.svn.wordpress.org/predictive-search/trunk/changelog.txt).
+The full changelog, back to 1.0.1, is in [changelog.txt](https://plugins.svn.wordpress.org/predictive-search/trunk/changelog.txt).
 
 == Upgrade Notice ==
 
