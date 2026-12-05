@@ -49,11 +49,11 @@ class Hook_Filter
 	}
 
 	public static function a3_wp_admin() {
-		wp_enqueue_style( 'a3rev-wp-admin-style', WPPS_CSS_URL . '/a3_wp_admin.css' );
+		wp_enqueue_style( 'a3rev-wp-admin-style', WPPS_CSS_URL . '/a3_wp_admin.css', array(), WPPS_VERSION );
 	}
 
 	public static function admin_sidebar_menu_css() {
-		wp_enqueue_style( 'a3rev-wpps-admin-sidebar-menu-style', WPPS_CSS_URL . '/admin_sidebar_menu.css' );
+		wp_enqueue_style( 'a3rev-wpps-admin-sidebar-menu-style', WPPS_CSS_URL . '/admin_sidebar_menu.css', array(), WPPS_VERSION );
 	}
 
 	public static function yellow_message_dontshow() {

@@ -111,7 +111,8 @@ class Blocks {
 		wp_register_style(
 			'predictive-search-block-frontend', // Handle.
 			plugins_url( 'dist/blocks.style.build.css', dirname( __FILE__ ) ), // Block style CSS.
-			array( 'wp-predictive-search-style' )
+			array( 'wp-predictive-search-style' ),
+			WPPS_VERSION
 		);
 	}
 
@@ -176,7 +177,8 @@ class Blocks {
 		wp_register_style(
 			'predictive-search-block-editor', // Handle.
 			plugins_url( 'dist/blocks.editor.build.css', dirname( __FILE__ ) ), // Block editor CSS.
-			array( 'wp-edit-blocks' ) // Dependency to include the CSS after it.
+			array( 'wp-edit-blocks' ), // Dependency to include the CSS after it.
+			WPPS_VERSION
 			// filemtime( plugin_dir_path( __DIR__ ) . 'dist/blocks.editor.build.css' ) // Version: File modification time.
 		);
 	}
