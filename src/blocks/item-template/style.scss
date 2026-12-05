@@ -10,8 +10,10 @@
         background: none;
     }
 
-    * + * {
-        margin-block-start: 0 !important;
+    // Close up the gap between the blocks inside a card. Not !important, so a block's own
+    // margin (such as margin-top: auto that pushes a button to the bottom of the card) still applies.
+    &.wp-block-wpps-result-item-template * + * {
+        margin-block-start: 0;
     }
 
     &.is-flex-container {
@@ -20,7 +22,7 @@
         flex-wrap: wrap;
         gap: 1.25em !important;
 
-        li {
+        > .wp-block-post {
             margin: 0;
             width: 100%;
         }

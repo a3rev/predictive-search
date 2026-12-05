@@ -3,8 +3,8 @@
 Contributors: a3rev, nguyencongtuan
 Tags: WordPress search, Predictive Search, Live Search, Elementor Search
 Requires at least: 6.0
-Tested up to: 7.0
-Stable tag: 1.5.2
+Tested up to: 7.1
+Stable tag: 1.5.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,10 @@ Predictive Search WordPress
 * MySQL version 5.6 or greater is recommended
 
 == Changelog ==
+
+= 1.5.3 - 2026/12/05 =
+* Fix - All Results page: Add to cart and other buttons now line up at the bottom of each result card
+* Fix - All Results page: tag and category result cards are now full width on phones instead of shrinking to their content
 
 = 1.5.2 - 2026/12/03 =
 * Fix - Search dropdown and All Results page now return results for the logged-in user (prices, Add to cart and role-based output match the shop pages) instead of the guest result
@@ -239,6 +243,9 @@ Predictive Search WordPress
 * Fix - Show correct of search mobile icon block on frontend
 
 == Upgrade Notice ==
+
+= 1.5.3 =
+This maintenance release fixes the layout of result cards on the All Results page.
 
 = 1.5.2 =
 This maintenance release fixes search results for logged-in users on sites that show different prices or buttons to logged-in users.
