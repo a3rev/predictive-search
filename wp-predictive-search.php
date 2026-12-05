@@ -6,7 +6,7 @@ Version: 1.5.3
 Author: a3rev Software
 Author URI: https://a3rev.com/
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.1.5
 WC tested up to: 10.8
 Text Domain: wp-predictive-search
 Domain Path: /languages
