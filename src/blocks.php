@@ -135,6 +135,7 @@ class Blocks {
 			'predictive-search-block-js', // Handle.
 			plugins_url( '/dist/' . $script_file_name, dirname( __FILE__ ) ), // Block.build.js: We register the block here. Built with Webpack.
 			$js_deps, // Dependencies, defined above.
+			WPPS_VERSION,
 			// filemtime( plugin_dir_path( __DIR__ ) . 'dist/blocks.build.js' ), // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
