@@ -219,7 +219,7 @@ class Bulk_Quick_Editions
 		$posttypes_support = $wp_predictive_search->posttypes_support();
 	
 		if ( $hook == 'edit.php' && ! empty( $posttypes_support ) && isset( $posttypes_support[ $post_type ] ) )
-			wp_enqueue_script( 'predictive_search_quick-edit', WPPS_JS_URL . '/quick-edit.js', array('jquery') );
+			wp_enqueue_script( 'predictive_search_quick-edit', WPPS_JS_URL . '/quick-edit.js', array('jquery'), WPPS_VERSION );
 	}
 	
 	

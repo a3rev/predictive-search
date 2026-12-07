@@ -1,5 +1,8 @@
 == Predictive Search - Changelog ==
 
+= 1.5.4 - 2026/12/07 =
+* Tweak - CSS and JS updates now reach browsers straight after a plugin update
+
 = 1.5.3 - 2026/12/05 =
 * Fix - All Results page: Add to cart and other buttons now line up at the bottom of each result card
 * Fix - All Results page: tag and category result cards are now full width on phones instead of shrinking to their content

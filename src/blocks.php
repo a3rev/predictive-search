@@ -111,7 +111,8 @@ class Blocks {
 		wp_register_style(
 			'predictive-search-block-frontend', // Handle.
 			plugins_url( 'dist/blocks.style.build.css', dirname( __FILE__ ) ), // Block style CSS.
-			array( 'wp-predictive-search-style' )
+			array( 'wp-predictive-search-style' ),
+			WPPS_VERSION
 		);
 	}
 
@@ -134,6 +135,7 @@ class Blocks {
 			'predictive-search-block-js', // Handle.
 			plugins_url( '/dist/' . $script_file_name, dirname( __FILE__ ) ), // Block.build.js: We register the block here. Built with Webpack.
 			$js_deps, // Dependencies, defined above.
+			WPPS_VERSION,
 			// filemtime( plugin_dir_path( __DIR__ ) . 'dist/blocks.build.js' ), // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
@@ -176,7 +178,8 @@ class Blocks {
 		wp_register_style(
 			'predictive-search-block-editor', // Handle.
 			plugins_url( 'dist/blocks.editor.build.css', dirname( __FILE__ ) ), // Block editor CSS.
-			array( 'wp-edit-blocks' ) // Dependency to include the CSS after it.
+			array( 'wp-edit-blocks' ), // Dependency to include the CSS after it.
+			WPPS_VERSION
 			// filemtime( plugin_dir_path( __DIR__ ) . 'dist/blocks.editor.build.css' ) // Version: File modification time.
 		);
 	}
