@@ -4,7 +4,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: WordPress search, Predictive Search, Live Search, Elementor Search
 Requires at least: 6.0
 Tested up to: 7.1.5
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,6 +106,9 @@ Predictive Search WordPress
 
 == Changelog ==
 
+= 1.5.4 - 2026/12/07 =
+* Tweak - CSS and JS updates now reach browsers straight after a plugin update
+
 = 1.5.3 - 2026/12/05 =
 * Fix - All Results page: Add to cart and other buttons now line up at the bottom of each result card
 * Fix - All Results page: tag and category result cards are now full width on phones instead of shrinking to their content
@@ -163,6 +166,9 @@ Predictive Search WordPress
 The full changelog, back to 1.0.1, is in [changelog.txt](https://plugins.svn.wordpress.org/predictive-search/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 1.5.4 =
+This maintenance release makes CSS and JS updates reach browsers straight after a plugin update.
 
 = 1.5.3 =
 This maintenance release fixes the layout of result cards on the All Results page.
