@@ -42,6 +42,13 @@ define( 'WPPS_PREFIX', 'wp_predictive_search_' );
 define( 'WPPS_VERSION', '1.5.4' );
 define( 'WPPS_G_FONTS', true );
 
+// declare compatibility with new HPOS of WooCommerce
+add_action( 'before_woocommerce_init', function() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+} );
+
 function wpps_current_theme_is_fse_theme() {
 	if ( function_exists( 'wp_is_block_theme' ) ) {
 		return (bool) wp_is_block_theme();
