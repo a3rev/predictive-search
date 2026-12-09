@@ -1,5 +1,9 @@
 == Predictive Search - Changelog ==
 
+= 1.5.5 - 2026/12/09 =
+* Tweak - Declare compatibility with WooCommerce High-Performance Order Storage (HPOS), so WooCommerce no longer lists Predictive Search as incompatible
+* Tweak - Tested for compatibility with WooCommerce 11.3
+
 = 1.5.4 - 2026/12/07 =
 * Tweak - CSS and JS updates now reach browsers straight after a plugin update
 
