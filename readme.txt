@@ -3,8 +3,8 @@
 Contributors: a3rev, nguyencongtuan
 Tags: WordPress search, Predictive Search, Live Search, Elementor Search
 Requires at least: 6.0
-Tested up to: 7.1.5
-Stable tag: 1.5.4
+Tested up to: 7.2
+Stable tag: 1.5.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,6 +106,11 @@ Predictive Search WordPress
 
 == Changelog ==
 
+= 1.5.5 - 2026/12/09 =
+* Tweak - Declare compatibility with WooCommerce High-Performance Order Storage (HPOS), so WooCommerce no longer lists Predictive Search as incompatible
+* Tweak - Tested for compatibility with WordPress 7.2
+* Tweak - Tested for compatibility with WooCommerce 11.3
+
 = 1.5.4 - 2026/12/07 =
 * Tweak - CSS and JS updates now reach browsers straight after a plugin update
 
@@ -166,6 +171,9 @@ Predictive Search WordPress
 The full changelog, back to 1.0.1, is in [changelog.txt](https://plugins.svn.wordpress.org/predictive-search/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 1.5.5 =
+This maintenance release declares compatibility with WooCommerce High-Performance Order Storage (HPOS), so WooCommerce no longer lists Predictive Search as incompatible, and has compatibility with WordPress 7.2 and WooCommerce 11.3.
 
 = 1.5.4 =
 This maintenance release makes CSS and JS updates reach browsers straight after a plugin update.

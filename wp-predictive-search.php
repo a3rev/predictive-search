@@ -2,12 +2,12 @@
 /*
 Plugin Name: Predictive Search
 Description: Predictive Search - featuring "Smart Search" technology. Give your store customers the most awesome search experience on the web via widgets, shortcodes, Search results pages and the Predictive Search function.
-Version: 1.5.4
+Version: 1.5.5
 Author: a3rev Software
 Author URI: https://a3rev.com/
 Requires at least: 6.0
-Tested up to: 7.1.5
-WC tested up to: 10.8
+Tested up to: 7.2
+WC tested up to: 11.3
 Text Domain: wp-predictive-search
 Domain Path: /languages
 License: GPLv2 or later
@@ -39,8 +39,15 @@ if(!defined("WPPS_DOCS_URI"))
 
 define( 'WPPS_KEY', 'wp_predictive_search' );
 define( 'WPPS_PREFIX', 'wp_predictive_search_' );
-define( 'WPPS_VERSION', '1.5.4' );
+define( 'WPPS_VERSION', '1.5.5' );
 define( 'WPPS_G_FONTS', true );
+
+// declare compatibility with new HPOS of WooCommerce
+add_action( 'before_woocommerce_init', function() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+} );
 
 function wpps_current_theme_is_fse_theme() {
 	if ( function_exists( 'wp_is_block_theme' ) ) {
