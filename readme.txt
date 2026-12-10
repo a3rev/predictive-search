@@ -4,7 +4,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: WordPress search, Predictive Search, Live Search, Elementor Search
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.5.5
+Stable tag: 1.5.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,6 +106,9 @@ Predictive Search WordPress
 
 == Changelog ==
 
+= 1.5.6 - 2026/12/10 =
+* Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
+
 = 1.5.5 - 2026/12/09 =
 * Tweak - Declare compatibility with WooCommerce High-Performance Order Storage (HPOS), so WooCommerce no longer lists Predictive Search as incompatible
 * Tweak - Tested for compatibility with WordPress 7.2
@@ -171,6 +174,9 @@ Predictive Search WordPress
 The full changelog, back to 1.0.1, is in [changelog.txt](https://plugins.svn.wordpress.org/predictive-search/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 1.5.6 =
+This maintenance release fixes the position of the a3 menu icon in the admin sidebar on WordPress 7.2.
 
 = 1.5.5 =
 This maintenance release declares compatibility with WooCommerce High-Performance Order Storage (HPOS), so WooCommerce no longer lists Predictive Search as incompatible, and has compatibility with WordPress 7.2 and WooCommerce 11.3.
