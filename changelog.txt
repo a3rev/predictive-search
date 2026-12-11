@@ -1,5 +1,8 @@
 == Predictive Search - Changelog ==
 
+= 1.5.6 - 2026/12/10 =
+* Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
+
 = 1.5.5 - 2026/12/09 =
 * Tweak - Declare compatibility with WooCommerce High-Performance Order Storage (HPOS), so WooCommerce no longer lists Predictive Search as incompatible
 * Tweak - Tested for compatibility with WordPress 7.2
