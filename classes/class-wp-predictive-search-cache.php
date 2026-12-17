@@ -92,6 +92,9 @@ class Cache
 		if ( ! $this->enable_cat_cache() ) return;
 
 		if ( isset( $_POST['predicitve-search-generate-cat-cache'] ) || ( isset( $_GET['wpps-cat-rebuild-cache'] ) && 'yes' == sanitize_key( wp_unslash( $_GET['wpps-cat-rebuild-cache'] ) ) ) ) {
+			if ( ! current_user_can( 'manage_options' ) ) return;
+
+			check_admin_referer( 'wpps-cat-rebuild-cache' );
 
 			$this->preload_category_dropdown_cache();
 
@@ -172,9 +175,9 @@ class Cache
 			// Just for show this warning 1 time after have change on categories
 			update_option( $this->need_rebuild_key, 'no' );
 
-			$rebuild_cache_url = add_query_arg( array(
+			$rebuild_cache_url = wp_nonce_url( add_query_arg( array(
 				'wpps-cat-rebuild-cache' => 'yes',
-			) );
+			) ), 'wpps-cat-rebuild-cache' );
 	?>
 		<div class="message error wpps_cache_warning" style="<?php echo esc_attr( $warning_display ); ?>">
     		<p>

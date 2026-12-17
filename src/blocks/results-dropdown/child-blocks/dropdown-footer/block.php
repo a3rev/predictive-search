@@ -52,12 +52,17 @@ class Footer extends Blocks\Frontend {
 			$moreText = $attributes['moreText'];
 		}
 
+		$moreText = wpps_ict_t__( 'More result Text - Custom ' . esc_html( $attributes['parentID'] ), $moreText );
+
+		// Printed inside a JS template: keep the formatting, but no template tags.
+		$moreText = str_replace( array( '{', '}', '<%' ), array( '&#123;', '&#125;', '&lt;%' ), wp_kses_post( $moreText ) );
+
 		$inline_css = $this->render_inline_css( $attributes, '' );
 
 		ob_start();
 		?>
 		<script type="text/template" id="wp_psearch_footerCustomTpl_<?php echo esc_attr( $attributes['rootID'] ); ?>"><div rel="more_result" class="more_result">
-				<span><?php echo sprintf( wpps_ict_t__( 'More result Text - Custom ' . esc_html( $attributes['parentID'] ), $moreText ), '{{= title }}' ); ?></span>
+				<span><?php echo sprintf( $moreText, '{{= title }}' ); ?></span>
 				{{ if ( description != null && description != '' ) { }}{{= description }}{{ } }}
 		</div></script>
 		<?php

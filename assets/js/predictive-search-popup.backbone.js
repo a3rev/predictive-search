@@ -96,7 +96,7 @@ jQuery( document ).ready( function( $ ) {
 				break;
 				case 'footerCustom':
 					//console.log('Predictive Search Popup - Rendering footer Header Template');
-					this.$el.html( _.template( $('#wp_psearch_footerCustomTpl_' + this.model.get('templateID')).html().replace( '/*<![CDATA[*/', '' ).replace( '/*]]>*/', '' ) )( this.model.toJSON() ) );
+					this.$el.html( _.template( $('script#wp_psearch_footerCustomTpl_' + this.model.get('templateID')).html().replace( '/*<![CDATA[*/', '' ).replace( '/*]]>*/', '' ) )( this.model.toJSON() ) );
 				break;
 
 				case 'nothing':

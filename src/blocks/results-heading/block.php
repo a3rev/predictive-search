@@ -31,7 +31,7 @@ function wpps_render_block_results_heading( $attributes, $content, $block ) {
 	}
 
     $content = str_replace( '%%object%%', $search_object, $content );
-    $content = str_replace( '%%keyword%%', $search_keyword, $content );
+    $content = str_replace( '%%keyword%%', esc_html( $search_keyword ), $content );
 
     return $content;
 }

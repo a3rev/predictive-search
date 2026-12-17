@@ -449,6 +449,10 @@ class Main
 						$item_description = $item_excerpt;
 					}
 
+					if ( post_password_required( $post_data ) ) {
+						$item_description = '';
+					}
+
 					$item_data = array(
 						'title'       => $item->post_title,
 						'keyword'     => $item->post_title,

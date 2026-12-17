@@ -121,7 +121,7 @@ class Frontend {
 			$unique_id = $attributes['blockID'];
 			$style_id = str_replace( '/', '-', $blockName ) . '-' . esc_attr( $unique_id );
 			if ( ! wp_style_is( $style_id, 'enqueued' ) ) {
-				$css = $this->inline_css( $attributes );
+				$css = $this->inline_css( wpps_css_attributes( $attributes ) );
 				if ( ! empty( $css ) ) {
 					global $wpps_blocks_styles;
 					$css = $wpps_blocks_styles->minimizeCSSsimple( $css );
@@ -146,7 +146,7 @@ class Frontend {
             $unique_id = $attributes['blockID'];
             $style_id = str_replace( '/', '-', $blockName ) . '-' . esc_attr( $unique_id );
             if ( ! wp_style_is( $style_id, 'enqueued' ) ) {
-				$css = $this->inline_css( $attributes );
+				$css = $this->inline_css( wpps_css_attributes( $attributes ) );
                 if ( ! empty( $css ) ) {
 					global $wpps_blocks_styles;
 					$css = $wpps_blocks_styles->minimizeCSSsimple( $css );

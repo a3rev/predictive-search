@@ -157,8 +157,10 @@ class Search_Box extends FrameWork\Admin_UI
 	/*-----------------------------------------------------------------------------------*/
 	public function after_save_settings() {
 
-		if ( isset( $_REQUEST['wpps_search_box_text']) ) {
-			update_option('wpps_search_box_text', is_array( $_REQUEST['wpps_search_box_text'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_REQUEST['wpps_search_box_text'] ) ) : sanitize_text_field( wp_unslash( $_REQUEST['wpps_search_box_text'] ) ) );
+		if ( isset( $_POST['wpps_search_box_text']) ) {
+			check_admin_referer( 'save_settings_' . $this->plugin_name );
+
+			update_option('wpps_search_box_text', is_array( $_POST['wpps_search_box_text'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['wpps_search_box_text'] ) ) : sanitize_text_field( wp_unslash( $_POST['wpps_search_box_text'] ) ) );
 		}
 	}
 	

@@ -330,6 +330,19 @@ function wpps_get_categories( $taxonomy = 'category' ) {
 	return $categories_list;
 }
 
+/* Block settings are written into stylesheets: keep each value inside its own rule. */
+function wpps_css_attributes( $attributes ) {
+	foreach ( array( 'blockID', 'parentID', 'rootID' ) as $key ) {
+		if ( isset( $attributes[ $key ] ) ) {
+			$attributes[ $key ] = preg_replace( '/[^\w-]/', '', $attributes[ $key ] );
+		}
+	}
+
+	return map_deep( $attributes, function( $value ) {
+		return is_string( $value ) ? str_replace( array( '<', '{', '}' ), '', $value ) : $value;
+	} );
+}
+
 function wpps_get_block_card_item() {
 	global $wpps_blocks;
 	return $wpps_blocks->get_block_card_item();

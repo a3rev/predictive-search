@@ -4,7 +4,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: WordPress search, Predictive Search, Live Search, Elementor Search
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.5.6
+Stable tag: 1.5.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,6 +106,16 @@ Predictive Search WordPress
 
 == Changelog ==
 
+= 1.5.7 - 2026/12/18 =
+* This maintenance release tightens output escaping and permission checks in the search results, blocks and settings.
+* Hardening - Escape the item title in the link labels of the search dropdown and the results page
+* Hardening - Search results show no description for a password protected post or page
+* Hardening - Escape or check the block settings of the search form and results blocks
+* Hardening - Check that the saved results card comes from this site before it is used
+* Hardening - The search box reads its default text from the field itself
+* Hardening - Check the settings form and permissions before the search box text, the exclusions and the category cache are changed
+* Dev note - If your theme overrides the plugin's item.php or search form templates, update the copies from the plugin's templates
+
 = 1.5.6 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
 
@@ -174,6 +184,9 @@ Predictive Search WordPress
 The full changelog, back to 1.0.1, is in [changelog.txt](https://plugins.svn.wordpress.org/predictive-search/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 1.5.7 =
+This maintenance release tightens output escaping and permission checks in the search results.
 
 = 1.5.6 =
 This maintenance release fixes the position of the a3 menu icon in the admin sidebar on WordPress 7.2.

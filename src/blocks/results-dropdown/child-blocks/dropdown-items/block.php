@@ -50,7 +50,7 @@ class Items extends Blocks\Frontend {
 		$content = $this->render_inline_css( $attributes, $content );
 		$content .= '<input type="hidden" name="show_img" value="'. ( ! isset( $attributes['showImg'] ) || $attributes['showImg'] ? 1 : 0 ) .'" />';
 		$content .= '<input type="hidden" name="show_desc" value="'. ( ! isset( $attributes['showDesc'] ) || $attributes['showDesc'] ? 1 : 0 ) .'" />';
-		$content .= '<input type="hidden" name="text_lenght" value="'. ( isset( $attributes['charactersDescCount'] ) ? $attributes['charactersDescCount'] : 100 ) .'" />';
+		$content .= '<input type="hidden" name="text_lenght" value="'. ( isset( $attributes['charactersDescCount'] ) ? absint( $attributes['charactersDescCount'] ) : 100 ) .'" />';
 		$content .= '<input type="hidden" name="show_in_cat" value="'. ( ! isset( $attributes['showCat'] ) || $attributes['showCat'] ? 1 : 0 ) .'" />';
 
 		return $content;
