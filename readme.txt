@@ -113,6 +113,7 @@ Predictive Search WordPress
 * Hardening - Escape or check the block settings of the search form and results blocks
 * Hardening - Check that the saved results card comes from this site before it is used
 * Hardening - Write the category label and the mobile popup id as text in the search form script
+* Fix - A % sign in the dropdown footer text of the search form block no longer stops the page from loading
 * Hardening - The search box reads its default text from the field itself
 * Hardening - Check the settings form and permissions before the search box text, the exclusions and the category cache are changed
 * Dev note - If your theme overrides the plugin's item.php or search form templates, update the copies from the plugin's templates

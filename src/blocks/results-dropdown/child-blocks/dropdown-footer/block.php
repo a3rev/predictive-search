@@ -62,7 +62,7 @@ class Footer extends Blocks\Frontend {
 		ob_start();
 		?>
 		<script type="text/template" id="wp_psearch_footerCustomTpl_<?php echo esc_attr( $attributes['rootID'] ); ?>"><div rel="more_result" class="more_result">
-				<span><?php echo sprintf( $moreText, '{{= title }}' ); ?></span>
+				<span><?php echo str_replace( array( '%s', '%%' ), array( '{{= title }}', '%' ), $moreText ); ?></span>
 				{{ if ( description != null && description != '' ) { }}{{= description }}{{ } }}
 		</div></script>
 		<?php
