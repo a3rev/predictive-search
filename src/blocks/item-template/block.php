@@ -30,7 +30,9 @@ function wpps_render_block_item_template( $attributes, $content, $block ) {
 
 	$item_card = $block_instance;
 
-	setcookie( 'ps_results_item_card', json_encode( $item_card ), time() + 3600, '/' );
+	$item_card = json_encode( $item_card );
+
+	setcookie( 'ps_results_item_card', wp_hash( $item_card ) . $item_card, time() + 3600, '/' );
 
 	$classnames = 'wp-block-post-template';
 	if ( isset( $block->context['columns'] ) && $block->context['columns'] > 1 ) {

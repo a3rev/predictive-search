@@ -127,6 +127,10 @@ class Global_Panel extends FrameWork\Admin_UI
 		$posttypes_support = isset( $wp_predictive_search ) ? $wp_predictive_search->posttypes_support() : array();
 		$taxonomies_support = isset( $wp_predictive_search ) ? $wp_predictive_search->taxonomies_support() : array();
 
+		if ( isset( $_POST['bt_save_settings'] ) || isset( $_POST['bt_reset_settings'] ) ) {
+			check_admin_referer( 'save_settings_' . $this->plugin_name );
+		}
+
 		if ( ( isset( $_POST['bt_save_settings'] ) || isset( $_POST['bt_reset_settings'] ) ) && get_option( $this->plugin_name . '_clean_on_deletion' ) == 'no' )  {
 			$uninstallable_plugins = (array) get_option('uninstall_plugins');
 			unset($uninstallable_plugins[$this->plugin_path]);

@@ -46,7 +46,7 @@ function wpps_render_block_results_filter_by( $attributes, $content, $block ) {
 
     ob_start();
 
-    $inline_css = wpps_block_results_filter_by_inline_css( $attributes );
+    $inline_css = wpps_block_results_filter_by_inline_css( wpps_css_attributes( $attributes ) );
 
     if (  ! empty( $inline_css ) ) {
         echo '<style>'. esc_html( $inline_css ).'</style>';

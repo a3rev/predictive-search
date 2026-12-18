@@ -185,8 +185,11 @@ class Blocks {
 	}
 
 	public function get_block_card_item() {
-		if ( isset( $_COOKIE['ps_results_item_card'] ) ) {
-			$block_instance = json_decode( stripslashes( $_COOKIE['ps_results_item_card'] ), true );
+		$cookie = isset( $_COOKIE['ps_results_item_card'] ) ? wp_unslash( $_COOKIE['ps_results_item_card'] ) : '';
+
+		// The item card this site set in src/blocks/item-template, with its hash in front.
+		if ( is_string( $cookie ) && hash_equals( wp_hash( substr( $cookie, 32 ) ), substr( $cookie, 0, 32 ) ) ) {
+			$block_instance = json_decode( substr( $cookie, 32 ), true );
 			$block_content = ( new \WP_Block( $block_instance ) )->render( array( 'dynamic' => false ) );
 		} else {
 			$block_template = '<!-- wp:template-part {"slug":"ps-all-results-item","theme":"'. wp_get_theme()->get_stylesheet() .'"} /-->';

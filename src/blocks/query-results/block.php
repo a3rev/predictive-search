@@ -21,8 +21,7 @@ function wpps_render_block_query_results( $attributes, $content, $block ) {
         return '';
     }
 
-    $tag_name = 'div';
-    $tag_name = empty( $attributes['tagName'] ) ? 'div' : $attributes['tagName'];
+    $tag_name = isset( $attributes['tagName'] ) && in_array( $attributes['tagName'], array( 'main', 'section', 'aside' ), true ) ? $attributes['tagName'] : 'div';
 
     $wrapper_attributes = get_block_wrapper_attributes();
 

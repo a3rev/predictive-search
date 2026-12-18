@@ -96,7 +96,7 @@ jQuery( document ).ready( function( $ ) {
 				break;
 				case 'footerCustom':
 					//console.log('Predictive Search Popup - Rendering footer Header Template');
-					this.$el.html( _.template( $('#wp_psearch_footerCustomTpl_' + this.model.get('templateID')).html().replace( '/*<![CDATA[*/', '' ).replace( '/*]]>*/', '' ) )( this.model.toJSON() ) );
+					this.$el.html( _.template( $('script#wp_psearch_footerCustomTpl_' + $.escapeSelector( this.model.get('templateID') )).html().replace( '/*<![CDATA[*/', '' ).replace( '/*]]>*/', '' ) )( this.model.toJSON() ) );
 				break;
 
 				case 'nothing':
@@ -212,7 +212,7 @@ jQuery( document ).ready( function( $ ) {
 			}.bind( this ));
 
 			$('.wpps_category_selector').on('change', function() {
-				$(this).parents('.wpps_container').find('.wpps_nav_facade_label').html( $(this).find('option:selected').text().trim() );
+				$(this).parents('.wpps_container').find('.wpps_nav_facade_label').text( $(this).find('option:selected').text().trim() );
 			}).on('focus', function() {
 				$(this).parents('.wpps_container').addClass('wpps_container_active');
 			}).on('blur', function() {
@@ -238,7 +238,7 @@ jQuery( document ).ready( function( $ ) {
 				} else {
 					$(this).addClass('active');
 
-					$('<div class="wpps_mobile_popup" id="wpps_mobile_popup-' + ps_id + '"></div>').appendTo( document.body );
+					$('<div class="wpps_mobile_popup"></div>').attr( 'id', 'wpps_mobile_popup-' + ps_id ).appendTo( document.body );
 					wpps_bar.find('.wpps_container').appendTo( $('#wpps_mobile_popup-' + ps_id) );
 					$('#wpps_mobile_popup-' + ps_id).css({'transform': 'translate3d('+x+'px, '+y+'px, 0)'});
 

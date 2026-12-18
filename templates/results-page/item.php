@@ -7,7 +7,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 ?>
-<script type="text/template" id="wp_psearch_result_itemTpl">{{ if ( image_url != null && image_url != '' ) { }}<span class="rs_rs_avatar"><a href="{{= url }}" aria-label="{{= title }}"><img src="{{= image_url }}" /></a></span>{{ } }}
+<script type="text/template" id="wp_psearch_result_itemTpl">{{ if ( image_url != null && image_url != '' ) { }}<span class="rs_rs_avatar"><a href="{{= url }}" aria-label="{{= title.replace( /"/g, '&quot;' ) }}"><img src="{{= image_url }}" /></a></span>{{ } }}
 	<div class="rs_content {{ if ( image_url == null || image_url == '' ) { }}no_image{{ } }}">
 		<a href="{{= url }}" class="rs_rs_name">{{= title }}</a>
 		<?php do_action( 'wpps_all_results_tpl_item_title_after' ); ?>
